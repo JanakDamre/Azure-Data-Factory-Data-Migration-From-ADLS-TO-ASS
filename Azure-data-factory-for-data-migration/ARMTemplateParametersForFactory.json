@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "Azure-data-factory-for-data-migration"
+		},
+		"AzureDataLakeStorage1_accountKey": {
+			"value": ""
+		},
+		"ASS_link_service_properties_typeProperties_baseUrl": {
+			"value": "https://Keyvalutforass.vault.azure.net/"
+		},
+		"AzureDataLakeStorage1_properties_typeProperties_url": {
+			"value": "https://adlsstorageaccount01.dfs.core.windows.net/"
+		},
+		"linked_Service_for_ASS_properties_typeProperties_server": {
+			"value": "server-for-azure-sql-service.database.windows.net"
+		},
+		"linked_Service_for_ASS_properties_typeProperties_database": {
+			"value": "Azure_DB_for_Data_Migration"
+		},
+		"linked_Service_for_ASS_properties_typeProperties_userName": {
+			"value": "dbadmin"
+		},
+		"trigger1_properties_typeProperties_scope": {
+			"value": "/subscriptions/1a8c68b9-8644-4c14-8d15-1b9e7404d4af/resourceGroups/Resource-grp-for-data/providers/Microsoft.Storage/storageAccounts/adlsstorageaccount01"
+		}
+	}
+}
