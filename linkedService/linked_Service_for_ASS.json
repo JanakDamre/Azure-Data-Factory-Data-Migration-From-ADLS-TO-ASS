@@ -1,0 +1,23 @@
+{
+	"name": "linked_Service_for_ASS",
+	"properties": {
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "server-for-azure-sql-service.database.windows.net",
+			"database": "Azure_DB_for_Data_Migration",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "dbadmin",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "ASS_link_service",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "ASSpassword"
+			}
+		}
+	}
+}
