@@ -1,0 +1,16 @@
+{
+	"name": "Azure-data-factory-for-data-migration",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "df8c6fa8-c79f-4282-acb4-fb73529b6eaa",
+		"tenantId": "94f8b86a-50d1-499d-bea6-fc693a5c67a4"
+	}
+}
