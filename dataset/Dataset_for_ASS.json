@@ -1,0 +1,24 @@
+{
+	"name": "Dataset_for_ASS",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "linked_Service_for_ASS",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"Alltables": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": {
+				"value": "@dataset().Alltables",
+				"type": "Expression"
+			}
+		}
+	}
+}
