@@ -5,8 +5,20 @@
 			"referenceName": "linked_Service_for_ASS",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"Alltables": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "AzureSqlTable",
-		"schema": []
+		"schema": [],
+		"typeProperties": {
+			"schema": "dba",
+			"table": {
+				"value": "@dataset().Alltables",
+				"type": "Expression"
+			}
+		}
 	}
 }
