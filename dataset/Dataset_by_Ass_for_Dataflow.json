@@ -1,0 +1,12 @@
+{
+	"name": "Dataset_by_Ass_for_Dataflow",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "linked_Service_for_ASS",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	}
+}
