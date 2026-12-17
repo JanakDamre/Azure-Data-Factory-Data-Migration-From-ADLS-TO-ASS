@@ -274,10 +274,21 @@
 					"referenceName": "linked_Service_for_ASS",
 					"type": "LinkedServiceReference"
 				},
+				"parameters": {
+					"Alltables": {
+						"type": "string"
+					}
+				},
 				"annotations": [],
 				"type": "AzureSqlTable",
 				"schema": [],
-				"typeProperties": {}
+				"typeProperties": {
+					"schema": "dba",
+					"table": {
+						"value": "@dataset().Alltables",
+						"type": "Expression"
+					}
+				}
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/linkedServices/linked_Service_for_ASS')]"
@@ -326,6 +337,13 @@
 								"type": "DatasetReference"
 							},
 							"name": "source1"
+						},
+						{
+							"linkedService": {
+								"referenceName": "linked_Service_for_ASS",
+								"type": "LinkedServiceReference"
+							},
+							"name": "source2"
 						}
 					],
 					"sinks": [
@@ -361,6 +379,25 @@
 						"     allowSchemaDrift: true,",
 						"     validateSchema: false,",
 						"     ignoreNoFilesFound: false) ~> source1",
+						"source(output(",
+						"          atm_txn_id as string,",
+						"          customer_id as string,",
+						"          account_id as string,",
+						"          amount as string,",
+						"          status as string,",
+						"          type as string,",
+						"          date as string,",
+						"          branch as string,",
+						"          remarks as string,",
+						"          flag as string",
+						"     ),",
+						"     allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     format: 'table',",
+						"     store: 'sqlserver',",
+						"     schemaName: 'dbo',",
+						"     tableName: 'atm_transactions.csv',",
+						"     isolationLevel: 'READ_UNCOMMITTED') ~> source2",
 						"source1 select(mapColumn(",
 						"          customer_id,",
 						"          amount,",
@@ -386,6 +423,7 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/Dataset_for_metadata')]",
+				"[concat(variables('factoryId'), '/linkedServices/linked_Service_for_ASS')]",
 				"[concat(variables('factoryId'), '/datasets/Dataset_for_reporting')]"
 			]
 		},
@@ -564,6 +602,7 @@
 								"parameters": {},
 								"datasetParameters": {
 									"source1": {},
+									"source2": {},
 									"sink1": {}
 								}
 							},
